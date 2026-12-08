@@ -761,6 +761,45 @@ html.lenis body {
       animation: cue 2.4s 1.6s cubic-bezier(0.6, 0, 0.3, 1) 3;
     }
   }
+  /* mobile: marca empilhada e centralizada no hero */
+  @media (max-width: 899.98px) {
+    .hero .brand {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .hero .brand-logo {
+      width: 150px;
+    }
+    .hero .brand-txt {
+      align-items: center;
+      gap: 10px;
+    }
+    .hero .brand-name {
+      font-size: 30px;
+    }
+    .hero-ph {
+      display: none;
+    }
+    .hero-sub,
+    .hero-desc {
+      text-align: center;
+    }
+    .hero-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* frase do hero só no desktop; no mobile fica oculta visualmente (segue para leitores de tela e SEO) */
+    .hero-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
   @media (min-width: 640px) {
     .hero-ctas {
       flex-direction: row;
