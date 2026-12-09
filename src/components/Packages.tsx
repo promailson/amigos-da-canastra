@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
-import { SOLD, wa } from '../lib/data'
+import { AVAILABLE, SOLD } from '../lib/data'
 import { Ph, WaIcon } from './ui'
 
 const INCLUDED = [
@@ -35,44 +35,47 @@ export function Packages() {
           <p className="lead">Garanta sua participação na próxima expedição Amigos da Canastra.</p>
         </div>
 
-        <article className="pk-card rv" aria-labelledby="pk-bronze">
-          <div className="pk-media">
-            <Ph variant="v-earth" tag="Foto ilustrativa · pousada Zelito" plx />
-          </div>
-          <div className="pk-body">
-            <span className="status">Disponível · sujeito à confirmação</span>
-            <p className="pk-cat">Pacote em destaque</p>
-            <h3 className="pk-name" id="pk-bronze">
-              Bronze
-            </h3>
-            <p className="pk-stay">
-              Hospedagem: <strong>Zelito</strong>
-            </p>
-            <div className="pk-price">
-              <span className="lbl">Valor por pessoa</span>
-              <span className="val">R$ 1.885,00</span>
-              <span className="inst">4x de R$ 471,25 no Pix</span>
-            </div>
-            <ul className="pk-list">
-              {INCLUDED.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div className="pk-act">
-              <a
-                className="btn btn-red btn-lg"
-                href={wa.bronze}
-                target="_blank"
-                rel="noopener"
-                data-track="cta_pacote_bronze"
-              >
-                <WaIcon />
-                Reservar pelo WhatsApp
-              </a>
-              <p>Atendimento direto com a organização. Inscrição sujeita à disponibilidade.</p>
-            </div>
-          </div>
-        </article>
+        <div className="pk-cards">
+          {AVAILABLE.map((pk) => (
+            <article className="pk-card rv" key={pk.id} aria-labelledby={`pk-${pk.id}`}>
+              <div className="pk-media">
+                <Ph variant={pk.variant} tag={`Foto ilustrativa · ${pk.stay}`} plx />
+              </div>
+              <div className="pk-body">
+                <span className="status">Disponível · sujeito à confirmação</span>
+                <h3 className="pk-name" id={`pk-${pk.id}`}>
+                  {pk.name}
+                </h3>
+                <p className="pk-stay">
+                  Hospedagem: <strong>{pk.stay}</strong>
+                </p>
+                <div className="pk-price">
+                  <span className="lbl">Valor por pessoa</span>
+                  <span className="val">{pk.price}</span>
+                  <span className="inst">{pk.inst}</span>
+                </div>
+                <ul className="pk-list">
+                  {INCLUDED.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <div className="pk-act">
+                  <a
+                    className="btn btn-red btn-lg"
+                    href={pk.href}
+                    target="_blank"
+                    rel="noopener"
+                    data-track={`cta_pacote_${pk.id}`}
+                  >
+                    <WaIcon />
+                    Reservar {pk.name}
+                  </a>
+                  <p>Atendimento direto com a organização. Inscrição sujeita à disponibilidade.</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <div className="pay rv">
           <div className="pay-h">

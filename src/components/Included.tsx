@@ -58,11 +58,11 @@ export function Included() {
             )
           })}
           <div className="inc-cta rv">
-            <p>Tudo isso por</p>
+            <p>Tudo isso a partir de</p>
             <strong>R$ 1.885,00</strong>
-            <p>por pessoa · pacote Bronze</p>
+            <p>por pessoa · Bronze e Ouro com vagas</p>
             <a className="btn btn-red" href="#pacotes">
-              Ver pacote
+              Ver pacotes
               <Arrow size={18} />
             </a>
           </div>

@@ -181,7 +181,7 @@ export function MobileBar() {
     <div className={`mbar ${on ? 'is-on' : ''}`}>
       <div className="mbar-in">
         <div className="mbar-price">
-          <small>Valor por pessoa</small>
+          <small>A partir de</small>
           <b>R$ 1.885,00</b>
           <span>4x de R$ 471,25</span>
         </div>

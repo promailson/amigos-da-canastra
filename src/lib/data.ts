@@ -35,6 +35,8 @@ const MSG_GERAL =
   'Olá! Vim pelo site da 17ª Expedição 4x4 Amigos da Canastra — Delfinópolis & Peixoto. Tenho interesse em participar e gostaria de mais informações sobre as inscrições.'
 const MSG_BRONZE =
   'Olá! Tenho interesse no pacote Bronze, com hospedagem no Zelito, no valor de R$ 1.885,00 por pessoa, para a 17ª Expedição 4x4 Amigos da Canastra. Gostaria de confirmar a disponibilidade e realizar minha inscrição.'
+const MSG_OURO =
+  'Olá! Tenho interesse no pacote Ouro, com hospedagem na Pousada do Ivan, no valor de R$ 2.385,00 por pessoa, para a 17ª Expedição 4x4 Amigos da Canastra. Gostaria de confirmar a disponibilidade e realizar minha inscrição.'
 
 const link = (msg: string, origem: string) =>
   `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`${msg}\n\n(origem: site · ${origem})`)}`
@@ -45,6 +47,7 @@ export const wa = {
   hero: link(MSG_GERAL, 'hero'),
   roteiro: link(MSG_GERAL, 'roteiro'),
   bronze: link(MSG_BRONZE, 'pacote-bronze'),
+  ouro: link(MSG_OURO, 'pacote-ouro'),
   faq: link(MSG_GERAL, 'duvidas'),
   final: link(MSG_GERAL, 'cta-final'),
   barra: link(MSG_GERAL, 'barra-mobile'),
@@ -195,6 +198,12 @@ export const PERCURSO = [
 ]
 
 /* ---------- pacotes esgotados ---------- */
+/* ---------- pacotes com vaga ---------- */
+export const AVAILABLE = [
+  { id: 'bronze', name: 'Bronze', stay: 'Zelito', price: 'R$ 1.885,00', inst: '4x de R$ 471,25 no Pix', href: wa.bronze, variant: 'v-earth' as const },
+  { id: 'ouro', name: 'Ouro', stay: 'Pousada do Ivan', price: 'R$ 2.385,00', inst: '4x de R$ 596,25 no Pix', href: wa.ouro, variant: 'v-water' as const },
+]
+
 export const SOLD = [
   ['Plus', 'Jatobá', 'R$ 2.405,00'],
   ['Ouro', 'Jatobá', 'R$ 2.205,00'],
@@ -225,7 +234,7 @@ export const FAQ: Faq[] = [
   { q: 'Preciso ter um veículo 4x4?', a: 'A expedição é feita para quem ama o off-road e percorre estradas de terra. Para confirmar se o seu veículo é adequado,', link: 'fale com a organização pelo WhatsApp' },
   { q: 'Posso participar sem experiência em off-road?', a: 'O pacote inclui apoio e instruções 4x4, além de rádios comunicadores e assistência durante o percurso. Para avaliar o seu caso,', link: 'converse com a organização' },
   { q: 'Posso levar minha família e crianças?', a: 'A expedição reúne amigos e famílias. Detalhes sobre a participação de crianças são tratados diretamente com a organização:', link: 'fale pelo WhatsApp' },
-  { q: 'A hospedagem está inclusa?', a: 'Sim. O pacote inclui 2 diárias em pousadas. No pacote Bronze disponível, a hospedagem é no Zelito.' },
+  { q: 'A hospedagem está inclusa?', a: 'Sim. O pacote inclui 2 diárias em pousadas. Nos pacotes com vaga, a hospedagem é no Zelito (Bronze) ou na Pousada do Ivan (Ouro).' },
   { q: 'Como funciona o pagamento?', a: 'Em 4 parcelas via Pix: entrada no ato da inscrição, 2ª parcela em 30 de janeiro, 3ª em 28 de fevereiro e 4ª em 30 de março. O pagamento integral deve ser feito até 01 de abril de 2027.' },
   { q: 'O combustível está incluso?', a: 'O combustível não faz parte da lista de itens inclusos. Para confirmar,', link: 'fale com a organização' },
   { q: 'O que acontece se meu veículo apresentar problemas?', a: 'A expedição conta com assistência 4x4 e inclui a remoção do veículo até a cidade mais próxima.' },
