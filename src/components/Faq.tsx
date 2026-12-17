@@ -1,5 +1,5 @@
 import * as Accordion from '@radix-ui/react-accordion'
-import { FAQ, wa } from '../lib/data'
+import { config, FAQ, wa } from '../lib/data'
 import { WaIcon } from './ui'
 
 export function Faq() {
@@ -8,7 +8,7 @@ export function Faq() {
       <div className="wrap">
         <div className="faq-grid">
           <div className="faq-aside rv">
-            <p className="kicker">07 — Perguntas frequentes</p>
+            <p className="kicker">{config.showGaleria ? '07' : '06'} — Perguntas frequentes</p>
             <h2 className="h2" id="faq-title">
               Tudo o que você precisa saber antes de pegar a estrada.
             </h2>

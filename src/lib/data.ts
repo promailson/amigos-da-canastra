@@ -24,6 +24,9 @@ export const config = {
   heroVideoUrl: String(env.VITE_HERO_VIDEO_URL || ''),
   aftermovieUrl: String(env.VITE_AFTERMOVIE_URL || ''),
   showDepoimentos: env.VITE_SHOW_DEPOIMENTOS === 'true',
+  showDestinosFotos: env.VITE_SHOW_DESTINOS_FOTOS === 'true',
+  showGaleria: env.VITE_SHOW_GALERIA === 'true',
+  showAftermovie: env.VITE_SHOW_AFTERMOVIE === 'true',
   showPatrocinadores: env.VITE_SHOW_PATROCINADORES === 'true',
 }
 
@@ -60,12 +63,15 @@ export const NAV = [
   { href: '#roteiro', label: 'Roteiro' },
   { href: '#incluso', label: 'O que está incluso' },
   { href: '#pacotes', label: 'Pacotes' },
-  { href: '#galeria', label: 'Galeria' },
+  ...(config.showGaleria ? [{ href: '#galeria', label: 'Galeria' }] : []),
   { href: '#duvidas', label: 'Dúvidas' },
 ]
 
 /* ---------- placeholders fotográficos ---------- */
 export type Variant = 'v-earth' | 'v-green' | 'v-water' | 'v-night' | 'v-sand'
+
+/** Foto real, em versões responsivas. `position` ajusta o recorte (`object-position`). */
+export type Photo = { src: string; srcSet: string; sizes?: string; alt: string; position?: string }
 
 /* ---------- roteiro ---------- */
 export type ProgItem = { time: string; icon: LucideIcon; text: string }
@@ -74,7 +80,8 @@ export type Day = {
   tag?: string
   title: string
   desc: string
-  photo: string
+  /** Foto real ou, enquanto ela não existe, a etiqueta do placeholder. */
+  photo: string | Photo
   variant: Variant
   note?: string
   items: ProgItem[]
@@ -88,7 +95,12 @@ export const DAYS: Day[] = [
     tag: 'Pré-evento',
     title: 'O aquecimento da aventura',
     desc: 'Encontro e tradicional colagem de adesivos na Atama Motors.',
-    photo: 'Foto ilustrativa · colagem de adesivos',
+    photo: {
+      src: '/img/colagem-adesivos-899.webp',
+      srcSet: '/img/colagem-adesivos-640.webp 640w, /img/colagem-adesivos-899.webp 899w',
+      alt: 'Carro 4x4 preto com o adesivo de número 16 da expedição, à noite, em um posto de combustível',
+      position: '50% 62%',
+    },
     variant: 'v-night',
     note: 'Horário a confirmar.',
     items: [
@@ -102,7 +114,15 @@ export const DAYS: Day[] = [
     date: '02 abr · Sexta-feira',
     title: 'A aventura começa',
     desc: 'Estradas de terra, cachoeiras e noite sertaneja.',
-    photo: 'Foto ilustrativa · comboio rumo às cachoeiras',
+    photo: {
+      src: '/img/comboio-cachoeiras-1200.webp',
+      srcSet:
+        '/img/comboio-cachoeiras-800.webp 800w, /img/comboio-cachoeiras-1200.webp 1200w, /img/comboio-cachoeiras-1800.webp 1800w',
+      // Foto horizontal: no card vertical do desktop ela é exibida mais larga que o card.
+      sizes: '(min-width: 900px) 83vw, 95vw',
+      alt: 'Longo comboio de caminhonetes 4x4 em fila na estrada, com o carro da organização à frente',
+      position: '62% 30%',
+    },
     variant: 'v-earth',
     items: [
       it('06h00–07h30', Coffee, 'Café da manhã na Adega Caminho da Canastra'),
@@ -123,7 +143,13 @@ export const DAYS: Day[] = [
     date: '03 abr · Sábado',
     title: 'Destino Peixoto',
     desc: 'Um dia de exploração, passeio de chalana, cachoeira e muito rock.',
-    photo: 'Foto ilustrativa · passeio de chalana',
+    photo: {
+      src: '/img/passeio-chalana-960.webp',
+      srcSet:
+        '/img/passeio-chalana-640.webp 640w, /img/passeio-chalana-960.webp 960w, /img/passeio-chalana-1400.webp 1400w',
+      alt: 'Vista aérea de duas chalanas navegando em águas verdes entre morros cobertos de mata',
+      position: '50% 72%',
+    },
     variant: 'v-water',
     items: [
       it('07h00–08h00', Coffee, 'Café da manhã nas pousadas'),
@@ -143,7 +169,15 @@ export const DAYS: Day[] = [
     date: '04 abr · Domingo',
     title: 'Uma despedida à altura',
     desc: 'Gastronomia, descanso e confraternização.',
-    photo: 'Foto ilustrativa · festa de encerramento',
+    photo: {
+      src: '/img/encerramento-1200.webp',
+      srcSet:
+        '/img/encerramento-800.webp 800w, /img/encerramento-1200.webp 1200w, /img/encerramento-1800.webp 1800w',
+      // Foto horizontal: no card vertical do desktop ela é exibida mais larga que o card.
+      sizes: '(min-width: 900px) 83vw, 95vw',
+      alt: 'Grupo da expedição reunido em frente ao painel do evento, segurando placas comemorativas',
+      position: '45% 80%',
+    },
     variant: 'v-sand',
     items: [
       it('08h00–10h00', Coffee, 'Café da manhã nas pousadas'),
@@ -200,8 +234,8 @@ export const PERCURSO = [
 /* ---------- pacotes esgotados ---------- */
 /* ---------- pacotes com vaga ---------- */
 export const AVAILABLE = [
-  { id: 'bronze', name: 'Bronze', stay: 'Zelito', price: 'R$ 1.885,00', inst: '4x de R$ 471,25 no Pix', href: wa.bronze, variant: 'v-earth' as const },
-  { id: 'ouro', name: 'Ouro', stay: 'Pousada do Ivan', price: 'R$ 2.385,00', inst: '4x de R$ 596,25 no Pix', href: wa.ouro, variant: 'v-water' as const },
+  { id: 'bronze', name: 'Bronze', stay: 'Zelito', price: 'R$ 1.885,00', inst: '4x de R$ 471,25 no Pix', href: wa.bronze },
+  { id: 'ouro', name: 'Ouro', stay: 'Pousada do Ivan', price: 'R$ 2.385,00', inst: '4x de R$ 596,25 no Pix', href: wa.ouro },
 ]
 
 export const SOLD = [

@@ -1,8 +1,9 @@
 import { ICON_PROPS } from '../lib/icons'
-import { Beer, Music, Radio, Shirt, Utensils, Waves, type LucideIcon } from 'lucide-react'
-import { Arrow, Ph } from './ui'
+import { BedDouble, Beer, Music, Radio, Shirt, Utensils, Waves, type LucideIcon } from 'lucide-react'
+import { Arrow } from './ui'
 
 const CATS: { title: string; icon: LucideIcon; items: string[] }[] = [
+  { title: 'Hospedagem', icon: BedDouble, items: ['2 diárias em pousadas parceiras da expedição'] },
   { title: 'Gastronomia', icon: Utensils, items: ['3 cafés da manhã', '3 almoços', '2 jantares', 'Churrasco BBQ de encerramento'] },
   {
     title: 'Bebidas',
@@ -32,14 +33,6 @@ export function Included() {
           <p className="lead">Uma estrutura completa para aproveitar cada momento da expedição.</p>
         </div>
         <div className="inc-grid">
-          <div className="inc-feature rv-img">
-            <Ph variant="v-green" tag="Foto ilustrativa · pousada" plx />
-            <div className="inc-feature-cap">
-              <span className="mono">Hospedagem</span>
-              <h3>2 diárias</h3>
-              <p>em pousadas parceiras da expedição</p>
-            </div>
-          </div>
           {CATS.map((c, i) => {
             const Icon = c.icon
             return (

@@ -38,13 +38,16 @@ Copie `.env.example` para `.env.local` e preencha:
 | `VITE_AFTERMOVIE_URL` | Aftermovie aberto pelo botão de play (opcional; vazio mostra "Aftermovie em breve"). |
 | `VITE_SHOW_DEPOIMENTOS` | `true` para exibir a seção de depoimentos. |
 | `VITE_SHOW_PATROCINADORES` | `true` para exibir a seção de patrocinadores. |
+| `VITE_SHOW_DESTINOS_FOTOS` | `true` para exibir os cards com fotos em Destinos e paisagens. |
+| `VITE_SHOW_GALERIA` | `true` para exibir a seção Edições anteriores (galeria) e o item no menu. |
+| `VITE_SHOW_AFTERMOVIE` | `true` para exibir a seção Aftermovie. |
 
 Na Vercel, cadastre as mesmas variáveis em Project Settings › Environment Variables.
 
 ## Conteúdo
 
 - Textos, roteiro, destinos, pacotes, galeria e FAQ ficam em `src/lib/data.ts`.
-- Fotos: todas as imagens são placeholders identificados como "Foto ilustrativa". O componente `Ph` (`src/components/ui.tsx`) aceita `src` para trocar pelo arquivo real (coloque as imagens em `public/img/`).
+- Fotos: as imagens identificadas como "Foto ilustrativa" são placeholders. O componente `Ph` (`src/components/ui.tsx`) aceita `src` para trocar pelo arquivo real (coloque as imagens em `public/img/`).
 - Depoimentos e patrocinadores ainda têm marcadores `[Nome]`, `[Logo]` etc. e estão ocultos por padrão.
 - Rodapé: regulamento, termos e privacidade abrem em modal (desktop) ou sheet (mobile) com textos de EXEMPLO em `src/components/Legal.tsx` — revisar com a organização antes de publicar.
 

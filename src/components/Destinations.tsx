@@ -1,6 +1,6 @@
 import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState } from 'react'
-import { DESTINOS, PERCURSO } from '../lib/data'
+import { config, DESTINOS, PERCURSO } from '../lib/data'
 import { Ph } from './ui'
 
 export function Destinations() {
@@ -41,23 +41,27 @@ export function Destinations() {
           </div>
           <p className="lead">Da Serra da Canastra ao Rio Grande: os lugares que fazem parte da 17ª expedição.</p>
         </div>
-        <p className="swipe-hint" aria-hidden="true">
-          ← Arraste para explorar →
-        </p>
-        <div className="dest-viewport" ref={viewportRef}>
-          <ul className="dest-list" aria-label="Destinos da expedição">
-            {DESTINOS.map((d) => (
-              <li className={`dest-item ${d.cls} rv-img`} key={d.n}>
-                <Ph variant={d.variant} tag={d.tag} plx={d.plx} />
-                <div className="dest-cap">
-                  <span>{d.n}</span>
-                  <h3>{d.title}</h3>
-                  <p>{d.sub}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {config.showDestinosFotos ? (
+          <>
+            <p className="swipe-hint" aria-hidden="true">
+              ← Arraste para explorar →
+            </p>
+            <div className="dest-viewport" ref={viewportRef}>
+              <ul className="dest-list" aria-label="Destinos da expedição">
+                {DESTINOS.map((d) => (
+                  <li className={`dest-item ${d.cls} rv-img`} key={d.n}>
+                    <Ph variant={d.variant} tag={d.tag} plx={d.plx} />
+                    <div className="dest-cap">
+                      <span>{d.n}</span>
+                      <h3>{d.title}</h3>
+                      <p>{d.sub}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        ) : null}
         {snaps.length > 1 ? (
           <div className="dest-dots" role="group" aria-label="Navegar pelos destinos">
             {snaps.map((_, i) => (

@@ -11,6 +11,7 @@ import { Included } from './components/Included'
 import { Packages } from './components/Packages'
 import { Route } from './components/Route'
 import { Stats } from './components/Stats'
+import { config } from './lib/data'
 import { destroyLenis, initLenis } from './lib/lenis'
 import { usePageMotion } from './lib/motion'
 
@@ -35,8 +36,8 @@ export default function App() {
         <Destinations />
         <Included />
         <Packages />
-        <Gallery />
-        <Aftermovie />
+        {config.showGaleria ? <Gallery /> : null}
+        {config.showAftermovie ? <Aftermovie /> : null}
         <Testimonials />
         <Faq />
         <FinalCta />

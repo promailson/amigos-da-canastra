@@ -12,7 +12,7 @@ export function Header() {
 
   useEffect(() => {
     // Seção ativa: a última do menu cujo topo já passou de 35% da tela.
-    // Seções sem item próprio herdam o item anterior (destinos → roteiro, aftermovie → galeria).
+    // Seções sem item próprio herdam o item anterior (destinos → roteiro, aftermovie → galeria, ou pacotes com a galeria oculta).
     const targets = NAV.map((n) => document.querySelector<HTMLElement>(n.href))
     let raf = 0
     const update = () => {

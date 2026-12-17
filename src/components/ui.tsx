@@ -7,6 +7,9 @@ export function Ph({
   tag,
   plx,
   src,
+  srcSet,
+  sizes,
+  position,
   alt = '',
   className = '',
   as: Tag = 'div',
@@ -16,6 +19,10 @@ export function Ph({
   tag?: string
   plx?: boolean
   src?: string
+  srcSet?: string
+  sizes?: string
+  /** `object-position` da foto, para manter o assunto no recorte. */
+  position?: string
   alt?: string
   className?: string
   as?: 'div' | 'span'
@@ -24,7 +31,18 @@ export function Ph({
   return (
     <Tag className={`ph ${variant} ${className}`}>
       <Tag className={`ph-fill${plx ? ' plx' : ''}`}>
-        {src ? <img className="ph-img" src={src} alt={alt} loading="lazy" decoding="async" /> : null}
+        {src ? (
+          <img
+            className="ph-img"
+            sizes={sizes}
+            srcSet={srcSet}
+            src={src}
+            alt={alt}
+            style={position ? { objectPosition: position } : undefined}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : null}
       </Tag>
       {tag ? <span className="ph-tag">{tag}</span> : null}
       {children}

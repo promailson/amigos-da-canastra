@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { AVAILABLE, SOLD } from '../lib/data'
-import { Ph, WaIcon } from './ui'
+import { WaIcon } from './ui'
 
 const INCLUDED = [
   '2 diárias de hospedagem',
@@ -38,9 +38,6 @@ export function Packages() {
         <div className="pk-cards">
           {AVAILABLE.map((pk) => (
             <article className="pk-card rv" key={pk.id} aria-labelledby={`pk-${pk.id}`}>
-              <div className="pk-media">
-                <Ph variant={pk.variant} tag={`Foto ilustrativa · ${pk.stay}`} plx />
-              </div>
               <div className="pk-body">
                 <span className="status">Disponível · sujeito à confirmação</span>
                 <h3 className="pk-name" id={`pk-${pk.id}`}>

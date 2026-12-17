@@ -37,7 +37,13 @@ export function Route() {
                   0{i + 1}
                 </span>
                 <div className="day-media rv-img">
-                  <Ph variant={d.variant} tag={d.photo} plx className="absolute inset-0" />
+                  <Ph
+                    variant={d.variant}
+                    sizes="(min-width: 900px) 50vw, 95vw"
+                    {...(typeof d.photo === 'string' ? { tag: d.photo } : d.photo)}
+                    plx
+                    className="absolute inset-0"
+                  />
                 </div>
                 <div className="day-info">
                   <p className="day-date">
