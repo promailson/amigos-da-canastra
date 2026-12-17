@@ -273,7 +273,5 @@ export const FAQ: Faq[] = [
   { q: 'O combustível está incluso?', a: 'O combustível não faz parte da lista de itens inclusos. Para confirmar,', link: 'fale com a organização' },
   { q: 'O que acontece se meu veículo apresentar problemas?', a: 'A expedição conta com assistência 4x4 e inclui a remoção do veículo até a cidade mais próxima.' },
   { q: 'Preciso levar algum equipamento específico?', a: 'Os rádios comunicadores são fornecidos pela organização. Para a lista de itens recomendados,', link: 'fale pelo WhatsApp' },
-  { q: 'O roteiro pode sofrer alterações?', a: 'Para informações atualizadas sobre o roteiro e os horários,', link: 'consulte a organização' },
   { q: 'Como faço minha inscrição?', a: 'As inscrições são feitas exclusivamente pelo WhatsApp, com atendimento direto da organização.', link: 'Iniciar conversa' },
-  { q: 'Qual é a política de cancelamento?', a: 'A política de cancelamento é informada pela organização no momento da inscrição.', link: 'Fale pelo WhatsApp', after: ' para conhecer as condições.' },
 ]

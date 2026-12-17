@@ -43,9 +43,6 @@ export function FinalCta() {
       <div className="tracks" aria-hidden="true" />
       <div className="tracks b" aria-hidden="true" />
       <div className="final-shade" aria-hidden="true" />
-      <span className="ph-tag" aria-hidden="true">
-        Foto ilustrativa · comboio 4x4 na estrada de terra
-      </span>
       <div className="final-in">
         <Brand className="brand-final" />
         <h2 className="final-title rv" id="final-title">

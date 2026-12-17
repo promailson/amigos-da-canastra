@@ -2679,10 +2679,6 @@ html.lenis body {
   .final .tracks.b {
     bottom: calc(52% - 52px);
   }
-  .final > .ph-tag {
-    top: 96px;
-    left: 20px;
-  }
   .final-in {
     width: 100%;
     max-width: 1440px;
